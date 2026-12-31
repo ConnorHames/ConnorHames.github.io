@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connor Hames</title>
+<meta name="claude:search" content="Personal portfolio website of Connor Hames, a computer science graduate in Windsor, Ontario. It covers projects, work experience, education, skills and contact details. The top holds an illustrated river and bridge scene that works as a tile-swapping puzzle. Also known as a developer portfolio, personal site or online resume.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Connor Hames, computer science graduate in Windsor, Ontario. Mobile apps, Python tools and Unity games.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2126);--ink:light-dark(#10282d,#e9f3f2);--soft:light-dark(#46605f,#a9c1c1);--line:light-dark(#c9d8d7,#28474d);--river:light-dark(#0a5560,#083f48);--peach:light-dark(#ffd9c4,#123239);--coral:#ff6a4a;--mark:light-dark(#b8321a,#ff8f73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:clamp(23px,2.6vw,29px)}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+ul{margin:0;padding-left:1.1em}li{margin:.35em 0;max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;border:2px solid transparent;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;background:var(--coral);color:#10282d}
+.btn.line{background:none;border-color:currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--river);color:#fff;padding:0 max(5vw,18px) clamp(36px,5vw,72px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:12px 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+nav a:first-child{font:700 21px Gabarito,sans-serif;margin-right:auto}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(12px,3vw,40px)}
+.top p{margin-top:18px;font-size:18px;color:#dcecec}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.board{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#052f36}
+.board>svg{display:block;width:100%;height:100%}
+#tiles{position:absolute;inset:0;background:#052f36}
+#tiles button{position:absolute;left:0;top:0;width:25%;height:33.3334%;padding:0;border:0;background:none;cursor:pointer;transition:transform .32s cubic-bezier(.3,.8,.3,1)}
+#tiles svg{display:block;width:100%;height:100%}
+#tiles button::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #052f3680}
+#tiles button:focus-visible{outline:0;z-index:2}#tiles button:focus-visible::after{box-shadow:inset 0 0 0 4px #fff}
+#tiles button[aria-pressed=true]{z-index:3}#tiles button[aria-pressed=true]::after{box-shadow:inset 0 0 0 6px var(--coral)}
+.play{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
+.play p{margin:0;font-size:15px;flex:1 1 220px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}nav a:first-child{flex-basis:100%}nav{padding-bottom:4px}}
+</style>
+<header class="hero"><div class="in">
+<nav aria-label="Main"><a href="#top">Connor Hames</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="top" id="top">
+<div>
+<h1>I build mobile apps, Python tools and games.</h1>
+<p>I’m Connor, an Honours Computer Science graduate from the University of Windsor. I’m looking for a software developer role where I can work on reliable software with a good team.</p>
+<div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn line" href="#contact">Get in touch</a></div>
+</div>
+<div>
+<div class="board">
+<svg viewBox="0 0 800 600" role="img" aria-label="Illustration of the Ambassador Bridge over the Detroit River at sunset, with a freighter passing below">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4694c"/><stop offset="1" stop-color="#ffd3a6"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a183"/><stop offset=".35" stop-color="#3f9298"/><stop offset="1" stop-color="#0b5a65"/></linearGradient>
+<pattern id="hang" width="20" height="20" patternUnits="userSpaceOnUse" x="190"><path d="M10 0V20" stroke="#0a434c" stroke-width="2"/></pattern>
+<pattern id="truss" width="24" height="18" patternUnits="userSpaceOnUse" y="334"><path d="M0 18L12 0L24 18M0 17H24" fill="none" stroke="#0a434c" stroke-width="3"/></pattern>
+<pattern id="brace" width="34" height="42" patternUnits="userSpaceOnUse" x="173" y="124"><path d="M0 0L34 42M34 0L0 42M0 1H34" stroke="#0a434c" stroke-width="3"/></pattern>
+<pattern id="brace2" width="34" height="42" patternUnits="userSpaceOnUse" x="593" y="124"><path d="M0 0L34 42M34 0L0 42M0 1H34" stroke="#0a434c" stroke-width="3"/></pattern>
+</defs>
+<g id="scene">
+<rect width="800" height="420" fill="url(#sky)"/>
+<circle cx="452" cy="232" r="82" fill="#fff0c9"/>
+<path d="M0 118Q90 86 170 112T350 100Q300 134 190 132T0 140ZM520 70Q610 42 690 66T800 58V84Q720 96 640 86T520 70Z" fill="#ffb48f" opacity=".75"/>
+<path d="M0 404V346H34V322H62V350H92V300H104V286H122V300H134V356H166V330H200V362H236V340H262V366H310V350H340V372H400V356H430V374H486V346H512V318H540V352H566V288H580V268H592V288H606V344H632V310H664V352H694V328H730V358H760V340H800V404Z" fill="#c9665c"/>
+<path d="M0 408V374H70V362H128V380H214V368H290V384H372V376H450V386H540V366H600V380H690V364H748V378H800V408Z" fill="#8c545b"/>
+<rect y="402" width="800" height="198" fill="url(#wat)"/>
+<path d="M392 412H520M372 424H548M404 436H506M420 448H530M432 460H492M418 474H512" stroke="#fff0c9" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<path d="M40 430H130M620 440H740M90 470H190M660 486H770M250 452H320M30 508H110" stroke="#8fc4c2" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path d="M190 128Q400 470 610 128V334H190Z" fill="url(#hang)"/>
+<path d="M-10 322L190 128Q400 470 610 128L810 322" fill="none" stroke="#0a434c" stroke-width="7"/>
+<rect x="173" y="124" width="34" height="292" fill="url(#brace)"/><rect x="593" y="124" width="34" height="292" fill="url(#brace2)"/>
+<path d="M168 116H180V418H168ZM200 116H212V418H200ZM588 116H600V418H588ZM620 116H632V418H620Z" fill="#0a434c"/>
+<path d="M180 116V418M212 116V418M600 116V418M632 116V418" stroke="#ff9d78" stroke-width="2.5"/>
+<path d="M160 106H220V122H160ZM580 106H640V122H580ZM182 106V84H198V106ZM602 106V84H618V106Z" fill="#0a434c"/>
+<path d="M156 412H224V430H156ZM576 412H644V430H576Z" fill="#083640"/>
+<rect y="334" width="800" height="18" fill="url(#truss)"/><rect y="326" width="800" height="9" fill="#0a434c"/>
+<path d="M276 326V317H300V326ZM304 326V320H312V326ZM508 326V316H536V326ZM540 326V320H549V326ZM86 326V319H98V326Z" fill="#fff0c9"/>
+<path d="M214 500Q400 520 652 500L640 512Q420 530 232 512Z" fill="#06404a" opacity=".6"/>
+<path d="M206 468H262V462H610V468H664L640 504H226Z" fill="#7d2b27"/><path d="M206 468H262V462H610V468H664L661 473H209Z" fill="#fff0c9"/>
+<path d="M216 462V430H258V462ZM612 462V444H640V462Z" fill="#fff6e4"/><path d="M212 430H262V424H212ZM222 424V408H236V424Z" fill="#7d2b27"/><path d="M220 438H254V444H220ZM616 449H636V454H616Z" fill="#0a434c"/>
+<path d="M282 462V456H318V462ZM330 462V456H366V462ZM378 462V456H414V462ZM426 462V456H462V462ZM474 462V456H510V462ZM522 462V456H558V462Z" fill="#b5463a"/>
+<path d="M0 556Q200 532 420 552T800 540V600H0Z" fill="#073841"/>
+<path d="M0 578Q220 556 440 574T800 562V600H0Z" fill="#052a31"/>
+<path d="M0 522H800M0 538H800" stroke="#052a31" stroke-width="4"/><path d="M40 516V572M160 516V566M280 516V566M400 516V570M520 516V572M640 516V568M760 516V564" stroke="#052a31" stroke-width="6"/>
+<path d="M96 580V430H102V580Z" fill="#052a31"/><path d="M82 430H116L108 404H90Z" fill="#052a31"/><path d="M88 427H110L105 409H93Z" fill="#fff0c9"/>
+</g>
+</svg>
+<div id="tiles" hidden></div>
+</div>
+<div class="play"><button class="btn line" id="mix" type="button">Shuffle the picture</button><p id="say" aria-live="polite">Home, on the Windsor side. It comes apart, in a nod to my puzzle solver.</p></div>
+</div>
+</div></div></header>
+
+<main>
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(36px,5vw,68px)}
+.fig{--ink:#10282d;--peach:light-dark(#ffd9c4,#eebfa8);background:var(--peach);border-radius:8px;padding:clamp(8px,2vw,24px)}.fig svg{display:block;width:100%;height:auto}
+.fig text{font:600 15px Figtree,sans-serif;fill:var(--ink)}
+.proj .with{color:var(--mark);font-weight:600;margin:8px 0 14px}.proj p+ul{margin-top:14px}
+.note{color:var(--soft);font-size:15px;margin-top:36px}
+.game{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.game figure{margin:0}.game figure:first-child{grid-column:1/-1}
+.game img{display:block;width:100%;height:auto;border-radius:6px}.game figcaption{margin-top:6px;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink)}
+.shots{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto}.shots figure{flex:1 0 150px;margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;border:3px solid #10282d}.shots figcaption{margin-top:8px;text-align:center;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink)}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.fig text{font-size:17px}}
+</style>
+<section class="band" id="projects"><div class="in">
+<h2>Projects</h2>
+
+<article class="proj">
+<div class="fig shots" tabindex="0" role="group" aria-label="App screenshots">
+<figure><img src="reminder-app-search.jpg" width="480" height="961" alt="Search screen listing nearby results for Walmart with addresses and ratings"><figcaption>Search for a place</figcaption></figure>
+<figure><img src="reminder-app-marker.jpg" width="480" height="961" alt="Map with a pin on a Walmart and an Add Marker form asking for a name"><figcaption>Save it as a marker</figcaption></figure>
+<figure><img src="reminder-app-reminder.jpg" width="480" height="961" alt="Add Reminder form with a description typed in"><figcaption>Add a reminder</figcaption></figure>
+</div>
+<div><h3>Location-based reminder app</h3><p class="with">React Native, Expo, Supabase</p>
+<p>A mobile app I built on my own for a university course. It reminds you when you get there: save a place on the map, add reminders to it, and your phone alerts you when you arrive.</p>
+<ul><li>Uses geofencing with background location to send a notification within 50 metres of a saved marker.</li><li>Places can be added by searching nearby or by pressing and holding on the map.</li><li>Groups share markers and reminders, with accounts and data stored in Supabase.</li></ul>
+<div class="row"><a class="btn line" href="https://github.com/ConnorHames/LocationReminderApp-COMP4990">View the code on GitHub</a></div></div>
+</article>
+
+<article class="proj">
+<div class="fig"><svg viewBox="0 0 520 300" role="img" aria-label="Diagram: a screenshot of a six by six Queens-style board with six colour regions becomes the same board solved, with one queen in each row, column and region">
+<g id="shot"></g><g id="grid"></g>
+<path d="M238 146H282M272 136L284 146L272 156" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<g text-anchor="middle"><text x="124" y="280">Screenshot</text><text x="396" y="280">Solved board</text></g>
+</svg></div>
+<div><h3>Image recognition solver for Queens</h3><p class="with">Python, NumPy, Pillow</p>
+<p>Solves <a href="https://www.linkedin.com/games/queens/">Queens</a>, LinkedIn’s daily logic puzzle, from a screenshot. Every row, column and colour region needs exactly one queen, and no two queens can touch.</p>
+<ul><li>Works out the grid size, then samples pixel colours to map each square to its region, ignoring image compression artifacts.</li><li>Finds the answer with recursive backtracking, starting from the smallest region to narrow the search early.</li><li>Draws the queens onto the original screenshot.</li></ul>
+<div class="row"><a class="btn line" href="https://github.com/ConnorHames/QueensGameSolution">View the code on GitHub</a></div></div>
+</article>
+
+<article class="proj">
+<div class="fig game">
+<figure><img src="ctf-level-1-arena.jpg" width="1200" height="560" alt="First-person view of the walled arena, with a weapon, health bar, ammo count and team scores"><figcaption>First map: the arena</figcaption></figure>
+<figure><img src="ctf-blue-flag.jpg" width="700" height="327" alt="The blue flag standing at the blue team's base"><figcaption>Blue team’s flag</figcaption></figure>
+<figure><img src="ctf-level-2-islands.jpg" width="700" height="327" alt="Second map, with grassy islands on water around a brick tower"><figcaption>Second map: the islands</figcaption></figure>
+</div>
+<div><h3>Multiplayer capture the flag</h3><p class="with">Unity, C#, Mirror networking</p>
+<p>A first-person shooter built by a team of four for a university course. My main job was the networking and hit detection. Red and blue teams race to 10 captures across two maps, with four weapons, four player classes, and health and ammo pickups. The visuals shown here were updated after the course.</p>
+<ul><li>Handled the networking with Mirror, so players can host a match and join it from other computers.</li><li>Built the hit detection: raycasts find the player who was hit, then the server passes the damage on to everyone in the match.</li><li>Worked on hit-scan and projectile weapons, and helped with reusable prefabs and level design.</li><li>Worked in short iterations with shared version control.</li></ul>
+<div class="row"><a class="btn line" href="https://github.com/ConnorHames/CaptureTheFlagGame">View the code on GitHub</a></div></div>
+</article>
+
+<p class="note">The Queens picture is a drawing of how the solver works, not a screenshot. More of my code is at <a href="https://github.com/ConnorHames">github.com/ConnorHames</a>.</p>
+</div></section>
+
+<style>
+#experience{background:var(--peach)}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:36px}
+.jobs p{margin:6px 0 14px;color:var(--soft)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:clamp(40px,5vw,64px);padding-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
+.edu p{margin-top:8px}
+@media(max-width:700px){.jobs,.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="in">
+<h2>Experience and education</h2>
+<div class="jobs">
+<article><h3>Automotive chassis assembler</h3><p>ZF Foxconn Chassis Modules, October 2025 to present</p>
+<ul><li>Assemble chassis components to strict quality and production standards.</li><li>Follow standardized procedures and safety protocols in a fast-paced plant.</li><li>Work with the team to meet daily production goals without losing the details.</li></ul></article>
+<article><h3>Supervisor and line cook</h3><p>Swiss Chalet, July 2018 to April 2025</p>
+<ul><li>Supervised daily kitchen operations and trained new staff on procedures and food safety.</li><li>Coordinated the line through high-volume service.</li><li>Kept the job going alongside full-time university studies.</li></ul></article>
+</div>
+<div class="edu">
+<div><h3>Honours Bachelor of Computer Science</h3><p>University of Windsor, June 2025</p></div>
+<p>Coursework in software engineering, database systems, data structures and algorithms, artificial intelligence, computer networks, operating systems and web development.</p>
+</div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.sk:first-of-type{margin-top:16px}
+.sk p{max-width:none;font-size:clamp(19px,2.2vw,24px);line-height:1.5;color:var(--soft)}.sk b{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:700px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="in">
+<h2>Skills</h2>
+<div class="sk"><h3>Languages</h3><p><b>JavaScript</b>, <b>Python</b>, <b>C#</b>, SQL, Java, HTML5</p></div>
+<div class="sk"><h3>Frameworks and tools</h3><p><b>React Native</b>, <b>Expo</b>, <b>Supabase</b>, <b>Unity</b>, <b>Mirror</b>, <b>NumPy</b>, <b>Pillow</b>, React, Next.js, Node.js, PostgreSQL, Docker, REST APIs, Tailwind CSS, Git, GitHub</p></div>
+<div class="sk"><h3>Practices</h3><p>Object-oriented programming, data structures and algorithms, database design, software engineering, debugging, testing, version control, agile development</p></div>
+<p class="note">Underlined skills are used in the projects above.</p>
+</div></section>
+</main>
+
+<style>
+#contact{background:var(--river);color:#fff}
+#contact p{font-size:18px;margin-top:14px;color:#dcecec}
+.mail{display:inline-block;margin-top:26px;font:700 clamp(25px,5vw,48px)/1.15 Gabarito,sans-serif;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;margin-top:clamp(40px,6vw,72px);padding-top:20px;border-top:1px solid #ffffff55;font-size:15px}
+</style>
+<section class="band" id="contact"><div class="in">
+<h2>Hiring? I’d like to hear from you.</h2>
+<p>Email is the best way to reach me. I’m based in Windsor, Ontario.</p>
+<a class="mail" href="mailto:hamesc@uwindsor.ca">hamesc@uwindsor.ca</a>
+<div class="row"><button class="btn" id="copy" type="button">Copy email address</button><a class="btn line" href="https://www.linkedin.com/in/connor-hames">LinkedIn</a><a class="btn line" href="https://github.com/ConnorHames">GitHub</a></div>
+<footer><span>Connor Hames</span><span>Windsor, Ontario, Canada</span></footer>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+// Tile picture: at[p] is the tile shown at position p
+const N=12,at=[...Array(N).keys()],box=$('tiles'),mix=$('mix'),say=$('say');
+let picked=-1,busy=false;
+box.innerHTML=at.map(i=>`<button type="button" aria-pressed="false"><svg viewBox="${i%4*200} ${Math.floor(i/4)*200} 200 200" aria-hidden="true"><use href="#scene"/></svg></button>`).join('');
+const tiles=[...box.children];
+const wrong=()=>at.filter((t,p)=>t!==p).length;
+const draw=()=>at.forEach((t,p)=>{
+  tiles[t].style.transform=`translate(${p%4*100}%,${Math.floor(p/4)*100}%)`;
+  tiles[t].setAttribute('aria-label',`Tile ${t+1}, at position ${p+1}`);
+  tiles[t].setAttribute('aria-pressed',t===picked);
+});
+const swap=(a,b)=>{[at[a],at[b]]=[at[b],at[a]]};
+const report=()=>{
+  const w=wrong();
+  mix.textContent=w?'Solve it for me':'Shuffle the picture';
+  say.textContent=w?`Pick two tiles to swap them. ${N-w} of ${N} are in place.`:'Solved. Every tile is back in place.';
+};
+tiles.forEach((el,t)=>el.addEventListener('click',()=>{
+  if(busy)return;
+  if(picked<0)picked=t;
+  else{ if(picked!==t)swap(at.indexOf(picked),at.indexOf(t)); picked=-1; report(); }
+  draw();
+}));
+mix.addEventListener('click',()=>{
+  if(busy)return;
+  picked=-1;
+  if(!wrong()){
+    for(let i=N-1;i>0;i--)swap(i,Math.floor(Math.random()*i)); // every tile moves
+    draw();report();return;
+  }
+  busy=true;
+  const step=()=>{
+    const p=at.findIndex((t,i)=>t!==i);
+    if(p<0){busy=false;report();return}
+    swap(p,at.indexOf(p));draw();setTimeout(step,190);
+  };
+  step();
+});
+draw();box.hidden=false;
+
+// Queens drawing: one letter per colour region; queens[row] is the solved column
+const col={A:'#ff6a4a',B:'#ffc75f',C:'#5aa6aa',D:'#fff6e4',E:'#d79ac0',F:'#a9c96b'},rows=['BBAAAA','BBBAAA','BBBCCA','BBBCCD','FBEEED','FFFEDD'],queens=[4,1,3,5,2,0];
+const cells=(x0,y0,z,extra)=>rows.map((r,y)=>[...r].map((c,x)=>`<rect x="${x0+x*z}" y="${y0+y*z}" width="${z}" height="${z}" fill="${col[c]}" stroke="#10282d" stroke-width="1"/>`+extra(c,x0+x*z,y0+y*z)).join('')).join('');
+// heavy lines wherever two regions meet
+const edges=(x0,y0,z)=>{let d=`M${x0} ${y0}h${6*z}v${6*z}h${-6*z}z`;rows.forEach((r,y)=>[...r].forEach((c,x)=>{
+  if(x<5&&r[x+1]!==c)d+=`M${x0+(x+1)*z} ${y0+y*z}v${z}`;
+  if(y<5&&rows[y+1][x]!==c)d+=`M${x0+x*z} ${y0+(y+1)*z}h${z}`}));
+  return `<path d="${d}" fill="none" stroke="#10282d" stroke-width="3.5" stroke-linecap="square"/>`};
+$('shot').innerHTML='<rect x="22" y="22" width="204" height="234" rx="10" fill="#fff"/><path d="M38 40H98M186 40H210" stroke="#b9cccb" stroke-width="8" stroke-linecap="round"/>'+cells(34,58,30,()=>'')+edges(34,58,30);
+$('grid').innerHTML=cells(294,40,34,()=>'')+edges(294,40,34)+queens.map((c,y)=>`<path transform="translate(${294+c*34} ${40+y*34})" d="M8 25L6 11L12.500 17L17 8L21.500 17L28 11L26 25Z" fill="#10282d" stroke="#10282d" stroke-width="1.500" stroke-linejoin="round"/>`).join('');
+
+$('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('hamesc@uwindsor.ca');b.textContent='Copied'}
+  catch{b.textContent='Select the address above to copy'}
+  setTimeout(()=>b.textContent='Copy email address',2200);
+});
+}
+</script>
+</body>
+</html>
